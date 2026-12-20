@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Officer Command Center (Demo) &ndash; CrimeTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="cmd-body">
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<!-- ========== LEFT OBSIDIAN SIDEBAR ========== -->
+<aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+  <div class="sidebar-brand">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 42 48">
+          <defs>
+            <linearGradient id="dashGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7d373"/>
+              <stop offset="55%" stop-color="#d89d2b"/>
+              <stop offset="100%" stop-color="#9e6b14"/>
+            </linearGradient>
+          </defs>
+          <path d="M21 2 4 8v16c0 11 7 19 17 22 10-3 17-11 17-22V8L21 2Z" fill="#0d1117" stroke="url(#dashGold)" stroke-width="2.4"/>
+          <path d="m21 13.5 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8 2.4-4.9Z" fill="url(#dashGold)"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <b>CrimeTrack</b>
+        <small>Command Center</small>
+      </span>
+    </a>
+    <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
+  </div>
+
+  <div class="sidebar-section-label">Workspace</div>
+  <nav class="sidebar-nav">
+    <button type="button" class="nav-item active" data-tab="overview">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Overview &amp; Analytics</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="firs">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+      <span>FIR Records</span>
+      <span class="nav-pill-subtle" id="sidebarFirCount">0</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="leads">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+      <span>Suspect Leads</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="criminals">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Criminal Database</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="reports">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/></svg>
+      <span>Citizen Reports</span>
+      <span class="nav-badge" id="reportsCount">0</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="audit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>Audit Trail</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="officer-card">
+      <div class="officer-avatar" id="officerInitials">ID</div>
+      <div class="officer-info">
+        <strong id="officerName">Inspector (Demo)</strong>
+        <span id="officerChip">demo@police.example</span>
+      </div>
+    </div>
+    <div class="sidebar-footer-actions">
+      <a href="index.html" class="sf-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        Public Site
+      </a>
+      <button type="button" class="sf-logout" id="logoutBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Logout
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ========== MAIN APP SHELL ========== -->
+<div class="cmd-shell">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div>
+        <h1 class="topbar-title" id="pageTitle">Overview &amp; Analytics</h1>
+        <p class="topbar-sub" id="pageSub">Real-time summary of sample FIRs, leads, and officer activity</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="globalSearch" placeholder="Quick search FIR or area..." aria-label="Quick search">
+      </div>
+      <span class="demo-chip"><span class="live-dot"></span> Demo OTP</span>
+      <button type="button" class="btn-accent" id="openNewFir">+ File New FIR</button>
+    </div>
+  </header>
+
+  <main class="cmd-main">
+
+    <!-- ========== TAB: OVERVIEW & ANALYTICS ========== -->
+    <section class="tab-panel active" id="tab-overview">
+
+      <!-- Obsidian Hero Welcome Banner -->
+      <div class="hero-card">
+        <div class="hero-card-glow" aria-hidden="true"></div>
+        <div class="hero-card-copy">
+          <div class="hero-eyebrow"><span class="live-dot"></span> Authenticated via 6-digit Demo OTP</div>
+          <h2 id="welcomeTitle">Welcome back, Inspector</h2>
+          <p id="sessionMeta">Anna Nagar Station (Sample) &bull; All records displayed are fictional student-project data.</p>
+        </div>
+        <div class="hero-card-actions">
+          <button type="button" class="btn-hero-gold" id="heroNewFir">+ File New FIR</button>
+          <button type="button" class="btn-hero-ghost" data-jump="leads">Run Suspect Match</button>
+        </div>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">FIRs Recorded</span>
+            <span class="kpi-icon icon-gold">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            </span>
+          </div>
+          <strong class="kpi-val" id="kpiFirs">0</strong>
+          <span class="kpi-foot">Sample + newly filed in browser</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Active Cases</span>
+            <span class="kpi-icon icon-amber">
+              <svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+            </span>
+          </div>
+          <strong class="kpi-val" id="kpiOpen">0</strong>
+          <span class="kpi-foot">Open &amp; under investigation</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Criminal Profiles</span>
+            <span class="kpi-icon icon-dark">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </span>
+          </div>
+          <strong class="kpi-val" id="kpiProfiles">0</strong>
+          <span class="kpi-foot">Indexed for MO lead matching</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Pending Reports</span>
+            <span class="kpi-icon icon-green">
+              <svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/></svg>
+            </span>
+          </div>
+          <strong class="kpi-val" id="kpiReports">0</strong>
+          <span class="kpi-foot">Submitted from public portal</span>
+        </div>
+      </div>
+
+      <!-- Visual Analytics Row -->
+      <div class="analytics-grid">
+        <div class="card-surface">
+          <div class="card-head">
+            <div>
+              <h3>Crime Category Breakdown</h3>
+              <p>Live distribution from active demo FIR records</p>
+            </div>
+            <span class="card-tag">Live</span>
+          </div>
+          <div class="bars-list" id="categoryBars"></div>
+        </div>
+
+        <div class="card-surface">
+          <div class="card-head">
+            <div>
+              <h3>Case Status Ratio</h3>
+              <p>Update statuses inside FIR Records to see live changes</p>
+            </div>
+          </div>
+          <div class="donut-layout">
+            <div class="donut-wrap" id="statusDonut"></div>
+            <div class="donut-legend" id="statusLegend"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent FIR Preview + Quick Activity -->
+      <div class="overview-bottom">
+        <div class="card-surface">
+          <div class="card-head">
+            <div>
+              <h3>Recent FIRs</h3>
+              <p>Latest entries logged into the system</p>
+            </div>
+            <button type="button" class="link-btn" data-jump="firs">Manage all &rarr;</button>
+          </div>
+          <div class="table-wrap flat">
+            <table class="dash-table compact">
+              <thead>
+                <tr>
+                  <th>FIR No.</th>
+                  <th>Crime</th>
+                  <th>Area</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="recentFirBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-surface">
+          <div class="card-head">
+            <div>
+              <h3>Recent Activity</h3>
+              <p>Latest audit events</p>
+            </div>
+            <button type="button" class="link-btn" data-jump="audit">View log &rarr;</button>
+          </div>
+          <div class="activity-feed" id="activityFeed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB: ALL FIR RECORDS ========== -->
+    <section class="tab-panel" id="tab-firs">
+      <div class="card-surface">
+        <div class="panel-toolbar">
+          <div>
+            <h2>FIR Records Management</h2>
+            <p>Search, filter, update case status inline, or jump straight to suspect lead matching.</p>
+          </div>
+          <div class="controls">
+            <input type="search" id="firSearch" placeholder="Search FIR ID, crime, area...">
+            <select id="firStatusFilter" aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <option value="Open">Open</option>
+              <option value="Under Investigation">Under Investigation</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>FIR No.</th>
+                <th>Crime Type</th>
+                <th>Area</th>
+                <th>Date</th>
+                <th>Method / Tool</th>
+                <th>Status (Editable)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="firTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB: SUSPECT LEADS ========== -->
+    <section class="tab-panel" id="tab-leads">
+      <div class="panel-toolbar standalone">
+        <div>
+          <h2>Suspect Lead Matching</h2>
+          <p>Compare any FIR against past sample profiles using crime type, area, and modus operandi.</p>
+        </div>
+        <div class="controls">
+          <select id="leadFirSelect" aria-label="Select FIR for suspect matching"></select>
+        </div>
+      </div>
+
+      <div class="notice-bar">
+        <strong>Investigator Notice:</strong> Match scores are demo decision-support leads for officers to verify. They are <em>never</em> proof of guilt.
+      </div>
+
+      <div class="selected-fir-box" id="selectedFirSummary"></div>
+      <div class="leads-grid" id="leadsList"></div>
+    </section>
+
+    <!-- ========== TAB: CRIMINAL DATABASE ========== -->
+    <section class="tab-panel" id="tab-criminals">
+      <div class="panel-toolbar standalone">
+        <div>
+          <h2>Criminal Profiles (Sample)</h2>
+          <p>Browse fictional reference records with modus operandi tags, linked zones, and case history.</p>
+        </div>
+        <div class="controls">
+          <input type="search" id="criminalSearch" placeholder="Search name, ID, area, MO...">
+        </div>
+      </div>
+
+      <div class="profiles-grid" id="profilesGrid"></div>
+    </section>
+
+    <!-- ========== TAB: CITIZEN REPORTS ========== -->
+    <section class="tab-panel" id="tab-reports">
+      <div class="card-surface">
+        <div class="panel-toolbar">
+          <div>
+            <h2>Citizen Reports Inbox</h2>
+            <p>Non-emergency reports submitted from the public website appear here for one-click conversion.</p>
+          </div>
+          <a href="index.html#report" class="btn-sm">Open Public Form &#8599;</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Ref No.</th>
+                <th>Reporter</th>
+                <th>Phone</th>
+                <th>Crime Type</th>
+                <th>Area</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB: AUDIT TRAIL ========== -->
+    <section class="tab-panel" id="tab-audit">
+      <div class="card-surface">
+        <div class="panel-toolbar">
+          <div>
+            <h2>System Audit Trail</h2>
+            <p>Every login, logout, new FIR, status edit, and report conversion is saved with before &amp; after values.</p>
+          </div>
+          <span class="card-tag" id="auditCountTag">0 events</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Officer</th>
+                <th>Action</th>
+                <th>Details</th>
+                <th>Before</th>
+                <th>After</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ========== NEW FIR MODAL ========== -->
+<div class="shade" id="firModalShade">
+  <div class="modal dash-modal" role="dialog" aria-modal="true" aria-labelledby="newFirTitle">
+    <button class="x" id="closeFirModal" aria-label="Close">&times;</button>
+    <div class="modal-badge">NEW CASE RECORD</div>
+    <h3 id="newFirTitle">File New FIR (Demo)</h3>
+    <p>Adds a sample FIR locally, updates analytics live, and records an audit trail entry.</p>
+    <form id="newFirForm">
+      <div class="modal-grid">
+        <div>
+          <label for="nfType">Crime type</label>
+          <select id="nfType" required>
+            <option>Vehicle theft</option>
+            <option>Theft</option>
+            <option>Robbery</option>
+            <option>Burglary</option>
+            <option>Fraud</option>
+            <option>Assault</option>
+          </select>
+        </div>
+        <div>
+          <label for="nfArea">Area</label>
+          <input id="nfArea" required placeholder="e.g. Anna Nagar">
+        </div>
+        <div>
+          <label for="nfMethod">Method / Tool</label>
+          <input id="nfMethod" required placeholder="e.g. Master key">
+        </div>
+        <div>
+          <label for="nfVehicle">Vehicle (optional)</label>
+          <input id="nfVehicle" placeholder="e.g. Two-wheeler">
+        </div>
+      </div>
+      <label for="nfNotes">Incident summary</label>
+      <textarea id="nfNotes" rows="3" required placeholder="Short description of the sample incident"></textarea>
+      <button type="submit" class="go btn-modal-submit">Save Demo FIR</button>
+    </form>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
